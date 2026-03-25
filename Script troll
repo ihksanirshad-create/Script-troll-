@@ -1,0 +1,31 @@
+local part = script.Parent
+local debounce = {}
+
+local duration = 5 -- durasi troll (detik)
+
+part.Touched:Connect(function(hit)
+	local character = hit.Parent
+	local player = game.Players:GetPlayerFromCharacter(character)
+	
+	if player and not debounce[player] then
+		debounce[player] = true
+		
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			
+			-- Simpan control asli
+			local originalWalkSpeed = humanoid.WalkSpeed
+			
+			-- Efek troll: kontrol aneh (mundur lebih cepat dari maju)
+			humanoid.WalkSpeed = -16
+			
+			-- Setelah beberapa detik balik normal
+			task.delay(duration, function()
+				if humanoid then
+					humanoid.WalkSpeed = originalWalkSpeed
+				end
+				debounce[player] = nil
+			end)
+		end
+	end
+end)
